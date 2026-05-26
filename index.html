@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hair Lounge Manchester | Luxury Hair & Beauty Salon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        :root {
+            --pink-light: #fdf0f0;
+            --pink-soft: #f7e0e0;
+            --pink-mid: #e8b4b8;
+            --pink-accent: #d4848a;
+            --gold: #c9973a;
+            --gold-light: #e8d49a;
+            --gold-dark: #a67c2e;
+            --white: #ffffff;
+            --bg: #fdf8f7;
+            --text-dark: #2a1f1f;
+            --text-mid: #6b5555;
+            --text-light: #9a8080;
+            --border: #ead8d8;
+            --nav-h: 72px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+        /* ── NAV ── */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            height: var(--nav-h);
+            background: rgba(253,248,247,0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow .3s;
+        }
+        .nav.scrolled { box-shadow: 0 2px 24px rgba(201,151,58,.13); }
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto; padding: 0 28px;
+            height: 100%; display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-logo { line-height: 1.1; text-decoration: none; }
+        .nav-logo-main {
+            display: block; font-family: 'Playfair Display', serif;
+            font-size: 1.2rem; font-weight: 700; color: var(--text-dark); letter-spacing: .02em;
+        }
+        .nav-logo-sub {
+            display: block; font-size: .62rem; font-weight: 600;
+            letter-spacing: .2em; color: var(--gold); text-transform: uppercase;
+        }
+        .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+        .nav-links a {
+            text-decoration: none; font-size: .75rem; font-weight: 500;
+            letter-spacing: .1em; text-transform: uppercase;
+            color: var(--text-mid); transition: color .2s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .btn-nav {
+            background: var(--gold) !important;
+            color: white !important;
+            padding: 10px 22px !important;
+            border-radius: 30px;
+            font-size: .72rem !important;
+            font-weight: 600 !important;
+            box-shadow: 0 3px 12px rgba(201,151,58,.3);
+            transition: background .2s, transform .2s, box-shadow .2s !important;
+        }
+        .btn-nav:hover {
+            background: var(--gold-dark) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 18px rgba(201,151,58,.4) !important;
+        }
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; background: none; border: none; padding: 4px;
+        }
+        .hamburger span {
+            display: block; width: 24px; height: 2px;
+            background: var(--text-dark); border-radius: 2px; transition: all .3s;
+        }
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* Mobile nav */
+        .nav-mobile {
+            display: none; position: fixed;
+            top: var(--nav-h); left: 0; right: 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 28px 28px;
+            z-index: 999;
+            flex-direction: column; gap: 4px;
+            box-shadow: 0 8px 32px rgba(0,0,0,.08);
+        }
+        .nav-mobile.open { display: flex; }
+        .nav-mobile a {
+            text-decoration: none; font-size: .82rem; font-weight: 500;
+            letter-spacing: .08em; text-transform: uppercase;
+            color: var(--text-mid); padding: 13px 0;
+            border-bottom: 1px solid var(--border); transition: color .2s;
+        }
+        .nav-mobile a:hover { color: var(--gold); }
+        .nav-mobile a.btn-mobile {
+            background: var(--gold); color: white !important;
+            text-align: center; padding: 14px; border-radius: 30px;
+            border: none; margin-top: 12px; font-weight: 600;
+            box-shadow: 0 4px 16px rgba(201,151,58,.35);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding-top: var(--nav-h);
+            background: linear-gradient(150deg, #fdf0f0 0%, #fdf8f7 45%, #fffbf5 75%, #fef6e4 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero-blob1 {
+            position: absolute; width: 700px; height: 700px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(232,180,184,.22) 0%, transparent 65%);
+            top: -200px; right: -180px; pointer-events: none;
+        }
+        .hero-blob2 {
+            position: absolute; width: 450px; height: 450px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(201,151,58,.1) 0%, transparent 65%);
+            bottom: -80px; left: -100px; pointer-events: none;
+        }
+        .hero-inner {
+            max-width: 860px; margin: 0 auto; padding: 80px 28px;
+            text-align: center; position: relative; z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(201,151,58,.09);
+            border: 1px solid rgba(201,151,58,.28);
+            color: var(--gold-dark);
+            font-size: .68rem; font-weight: 600; letter-spacing: .2em;
+            text-transform: uppercase; padding: 8px 18px;
+            border-radius: 30px; margin-bottom: 28px;
+        }
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 5.8rem);
+            font-weight: 700; line-height: 1.04;
+            color: var(--text-dark); margin-bottom: 6px; letter-spacing: -.01em;
+        }
+        .hero-title em { font-style: italic; color: var(--pink-accent); }
+        .hero-ornament {
+            display: flex; align-items: center; justify-content: center;
+            gap: 16px; margin: 28px 0;
+        }
+        .hero-ornament::before, .hero-ornament::after {
+            content: ''; flex: 1; max-width: 120px; height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold));
+        }
+        .hero-ornament::after { background: linear-gradient(to left, transparent, var(--gold)); }
+        .hero-ornament span { color: var(--gold); font-size: .9rem; letter-spacing: .5em; }
+        .hero-sub {
+            font-size: clamp(.95rem, 2vw, 1.2rem); font-weight: 400;
+            color: var(--text-mid); letter-spacing: .04em; margin-bottom: 16px;
+        }
+        .hero-desc {
+            font-size: .97rem; color: var(--text-mid); font-weight: 300;
+            max-width: 500px; margin: 0 auto 44px; line-height: 1.85;
+        }
+        .hero-cta {
+            display: flex; gap: 14px; justify-content: center;
+            flex-wrap: wrap; margin-bottom: 60px;
+        }
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: white; text-decoration: none;
+            font-size: .78rem; font-weight: 600; letter-spacing: .14em;
+            text-transform: uppercase; padding: 16px 36px; border-radius: 40px;
+            box-shadow: 0 5px 22px rgba(201,151,58,.38);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 9px 32px rgba(201,151,58,.48); }
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: transparent; color: var(--text-dark);
+            text-decoration: none; font-size: .78rem; font-weight: 600;
+            letter-spacing: .14em; text-transform: uppercase;
+            padding: 15px 36px; border-radius: 40px;
+            border: 1.5px solid var(--border);
+            transition: border-color .2s, color .2s, transform .2s;
+        }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+        .hero-stats {
+            display: flex; justify-content: center; gap: 52px; flex-wrap: wrap;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat-n {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem; font-weight: 700; color: var(--text-dark); line-height: 1; display: block;
+        }
+        .hero-stat-l {
+            font-size: .68rem; font-weight: 500; letter-spacing: .14em;
+            text-transform: uppercase; color: var(--text-light); margin-top: 5px; display: block;
+        }
+
+        /* ── STRIP ── */
+        .strip { background: var(--text-dark); padding: 36px 28px; }
+        .strip-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-around;
+            gap: 28px; flex-wrap: wrap;
+        }
+        .strip-item { display: flex; align-items: center; gap: 14px; min-width: 160px; }
+        .strip-icon {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: rgba(201,151,58,.15);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.05rem; flex-shrink: 0;
+        }
+        .strip-text strong { display: block; font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--white); }
+        .strip-text span { font-size: .72rem; color: rgba(255,255,255,.5); letter-spacing: .08em; text-transform: uppercase; }
+
+        /* ── SECTIONS SHARED ── */
+        section { padding: 90px 28px; }
+        .wrap { max-width: 1200px; margin: 0 auto; }
+        .sec-head { text-align: center; margin-bottom: 54px; }
+        .sec-tag {
+            display: inline-block; font-size: .67rem; font-weight: 600;
+            letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+        }
+        .sec-title {
+            font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700;
+            color: var(--text-dark); line-height: 1.15; margin-bottom: 14px;
+        }
+        .sec-title em { font-style: italic; color: var(--pink-accent); }
+        .sec-sub {
+            font-size: .95rem; color: var(--text-mid);
+            max-width: 480px; margin: 0 auto; font-weight: 300; line-height: 1.85;
+        }
+        .gold-rule {
+            width: 56px; height: 2px; border-radius: 2px;
+            background: linear-gradient(to right, var(--gold-light), var(--gold));
+            margin: 18px auto 0;
+        }
+
+        /* ── SERVICES ── */
+        .services { background: var(--bg); }
+        .srv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+        }
+        .srv-card {
+            background: var(--white); border-radius: 20px;
+            border: 1px solid var(--border); overflow: hidden;
+            transition: transform .3s, box-shadow .3s;
+        }
+        .srv-card:hover { transform: translateY(-5px); box-shadow: 0 14px 44px rgba(201,151,58,.13); }
+        .srv-head {
+            padding: 22px 26px;
+            background: linear-gradient(135deg, var(--pink-light), var(--white));
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; gap: 14px;
+        }
+        .srv-icon {
+            width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+        }
+        .srv-cat { font-size: 1.05rem; font-weight: 600; color: var(--text-dark); }
+        .srv-cat-sub { font-size: .73rem; color: var(--text-light); margin-top: 2px; }
+        .srv-list { padding: 6px 0; }
+        .srv-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 13px 26px; gap: 12px;
+            border-bottom: 1px solid rgba(234,216,216,.5);
+        }
+        .srv-row:last-child { border-bottom: none; }
+        .srv-name { font-size: .86rem; color: var(--text-dark); flex: 1; }
+        .srv-dur { font-size: .73rem; color: var(--text-light); white-space: nowrap; }
+        .srv-price { font-size: .88rem; font-weight: 600; color: var(--gold-dark); white-space: nowrap; min-width: 64px; text-align: right; }
+
+        /* ── TEAM ── */
+        .team { background: linear-gradient(180deg, #fdf0f0 0%, var(--bg) 100%); }
+        .team-grid {
+            display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+        }
+        .team-card {
+            background: var(--white); border-radius: 24px; padding: 38px 30px;
+            text-align: center; border: 1px solid var(--border); width: 280px;
+            position: relative; overflow: hidden;
+            transition: transform .3s, box-shadow .3s;
+        }
+        .team-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(to right, var(--gold-light), var(--gold));
+        }
+        .team-card:hover { transform: translateY(-7px); box-shadow: 0 18px 52px rgba(201,151,58,.15); }
+        .team-av {
+            width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 18px;
+            position: relative; display: flex; align-items: center; justify-content: center;
+        }
+        .team-av::after {
+            content: ''; position: absolute; inset: -3px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold)); z-index: -1;
+        }
+        .team-av-in {
+            width: 100%; height: 100%; border-radius: 50%;
+            background: linear-gradient(135deg, #fdf0f0, #fff9f5);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold-dark);
+        }
+        .team-name { font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+        .team-role {
+            font-size: .72rem; font-weight: 600; letter-spacing: .14em;
+            text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
+        }
+        .team-bio { font-size: .86rem; color: var(--text-mid); line-height: 1.75; font-weight: 300; }
+        .team-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 18px; }
+        .team-tag {
+            font-size: .67rem; font-weight: 500; letter-spacing: .05em;
+            color: var(--text-mid); background: var(--pink-light);
+            padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border);
+        }
+
+        /* ── REVIEWS ── */
+        .reviews { background: var(--white); }
+        .reviews-banner {
+            display: flex; align-items: center; justify-content: center;
+            gap: 22px; margin-bottom: 48px; flex-wrap: wrap;
+        }
+        .reviews-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem; font-weight: 700; color: var(--text-dark); line-height: 1;
+        }
+        .stars { display: flex; gap: 4px; }
+        .star { color: var(--gold); font-size: 1.2rem; }
+        .reviews-label { font-size: .8rem; color: var(--text-light); margin-top: 6px; }
+        .rv-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 22px;
+        }
+        .rv-card {
+            background: var(--bg); border-radius: 20px; padding: 28px;
+            border: 1px solid var(--border); position: relative;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .rv-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(201,151,58,.1); }
+        .rv-quote {
+            position: absolute; top: 18px; right: 22px;
+            font-family: 'Playfair Display', serif; font-size: 3.5rem;
+            color: var(--pink-soft); line-height: 1;
+        }
+        .rv-stars { display: flex; gap: 3px; margin-bottom: 14px; }
+        .rv-stars .star { font-size: .88rem; }
+        .rv-text {
+            font-size: .88rem; color: var(--text-mid); line-height: 1.75;
+            font-style: italic; font-weight: 300; margin-bottom: 20px;
+        }
+        .rv-footer { display: flex; align-items: center; gap: 12px; }
+        .rv-av {
+            width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+            background: linear-gradient(135deg, var(--pink-mid), var(--pink-accent));
+            display: flex; align-items: center; justify-content: center;
+            font-size: .82rem; font-weight: 700; color: white;
+        }
+        .rv-name { font-size: .84rem; font-weight: 600; color: var(--text-dark); }
+        .rv-meta { font-size: .73rem; color: var(--text-light); margin-top: 1px; }
+        .tw-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            margin-top: 36px; font-size: .76rem; color: var(--text-light);
+            background: var(--bg); padding: 9px 18px;
+            border-radius: 24px; border: 1px solid var(--border);
+            text-decoration: none; transition: border-color .2s, color .2s;
+        }
+        .tw-badge:hover { border-color: var(--gold); color: var(--gold-dark); }
+
+        /* ── INFO ── */
+        .info { background: var(--bg); }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+        .info-card {
+            background: var(--white); border-radius: 24px; padding: 38px;
+            border: 1px solid var(--border);
+        }
+        .info-title {
+            font-size: 1.35rem; font-weight: 700; color: var(--text-dark);
+            margin-bottom: 26px; display: flex; align-items: center; gap: 12px;
+        }
+        .info-title-icon {
+            width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            display: flex; align-items: center; justify-content: center; font-size: .95rem;
+        }
+        .hrs-table { width: 100%; border-collapse: collapse; }
+        .hrs-table tr { border-bottom: 1px solid rgba(234,216,216,.5); }
+        .hrs-table tr:last-child { border-bottom: none; }
+        .hrs-table td { padding: 12px 0; font-size: .86rem; }
+        .hrs-table td:first-child { color: var(--text-mid); font-weight: 500; width: 110px; }
+        .hrs-table td:last-child { color: var(--text-dark); text-align: right; }
+        .closed { color: var(--pink-accent) !important; font-style: italic; }
+        .today-row td { font-weight: 600 !important; color: var(--gold-dark) !important; }
+        .today-row td.closed { color: var(--pink-accent) !important; }
+        .map-wrap {
+            border-radius: 14px; overflow: hidden;
+            border: 1px solid var(--border); margin-bottom: 20px;
+        }
+        .map-wrap iframe { width: 100%; height: 250px; display: block; border: none; }
+        .loc-item {
+            display: flex; align-items: flex-start; gap: 12px;
+            font-size: .86rem; color: var(--text-mid); margin-bottom: 12px;
+        }
+        .loc-item span:first-child { font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+        .loc-item strong { display: block; color: var(--text-dark); font-weight: 500; margin-bottom: 2px; }
+        .amenities { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+        .am-tag {
+            font-size: .71rem; font-weight: 500; color: var(--text-mid);
+            background: var(--pink-light); padding: 5px 12px;
+            border-radius: 20px; border: 1px solid var(--border);
+        }
+
+        /* ── FOOTER ── */
+        footer { background: var(--text-dark); padding: 60px 28px 36px; }
+        .foot-inner { max-width: 1200px; margin: 0 auto; }
+        .foot-top {
+            display: grid; grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px; margin-bottom: 44px;
+        }
+        .foot-logo-main {
+            font-family: 'Playfair Display', serif; font-size: 1.5rem;
+            font-weight: 700; color: var(--white); display: block; margin-bottom: 3px;
+        }
+        .foot-logo-sub {
+            font-size: .62rem; font-weight: 600; letter-spacing: .2em;
+            color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 18px;
+        }
+        .foot-desc { font-size: .84rem; line-height: 1.8; color: rgba(255,255,255,.45); max-width: 300px; }
+        .foot-col-h {
+            font-family: 'Playfair Display', serif; font-size: 1rem;
+            font-weight: 600; color: var(--white); margin-bottom: 18px;
+        }
+        .foot-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .foot-links a {
+            text-decoration: none; font-size: .83rem;
+            color: rgba(255,255,255,.45); transition: color .2s;
+        }
+        .foot-links a:hover { color: var(--gold-light); }
+        .foot-contact { font-size: .83rem; color: rgba(255,255,255,.45); line-height: 1.7; margin-bottom: 8px; }
+        .foot-hr { height: 1px; background: rgba(255,255,255,.08); margin-bottom: 24px; }
+        .foot-bottom {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 14px;
+        }
+        .foot-copy { font-size: .76rem; color: rgba(255,255,255,.28); }
+        .foot-tw {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: .76rem; color: var(--gold); text-decoration: none;
+            transition: opacity .2s;
+        }
+        .foot-tw:hover { opacity: .75; }
+
+        /* ── FADE-UP ANIMATIONS ── */
+        .fu { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+        .fu.vis { opacity: 1; transform: translateY(0); }
+        .fu:nth-child(2) { transition-delay: .1s; }
+        .fu:nth-child(3) { transition-delay: .2s; }
+        .fu:nth-child(4) { transition-delay: .3s; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .info-grid { grid-template-columns: 1fr; }
+            .foot-top { grid-template-columns: 1fr 1fr; }
+            .foot-brand { grid-column: 1 / -1; }
+        }
+        @media (max-width: 640px) {
+            section { padding: 70px 20px; }
+            .srv-grid { grid-template-columns: 1fr; }
+            .foot-top { grid-template-columns: 1fr; }
+            .hero-stats { gap: 36px; }
+            .strip-inner { flex-direction: column; align-items: flex-start; gap: 22px; }
+            .info-card { padding: 26px 20px; }
+            .hero-inner { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <a class="nav-logo" href="#home">
+            <span class="nav-logo-main">Hair Lounge</span>
+            <span class="nav-logo-sub">Manchester</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#team">Our Team</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#hours">Hours</a></li>
+            <li><a href="#location">Location</a></li>
+            <li><a href="https://www.treatwell.co.uk/place/hair-lounge-manchester/" target="_blank" rel="noopener" class="btn-nav">Book Now</a></li>
+        </ul>
+        <button class="hamburger" id="ham" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+<div class="nav-mobile" id="mob">
+    <a href="#services" onclick="closeMob()">Services</a>
+    <a href="#team" onclick="closeMob()">Our Team</a>
+    <a href="#reviews" onclick="closeMob()">Reviews</a>
+    <a href="#hours" onclick="closeMob()">Hours</a>
+    <a href="#location" onclick="closeMob()">Location</a>
+    <a href="https://www.treatwell.co.uk/place/hair-lounge-manchester/" target="_blank" rel="noopener" class="btn-mobile">Book Now on Treatwell</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+    <div class="hero-blob1"></div>
+    <div class="hero-blob2"></div>
+    <div class="hero-inner">
+        <div class="hero-badge">✦ Est. 2006 · 18 Years of Excellence</div>
+        <h1 class="hero-title">Hair <em>Lounge</em><br>Manchester</h1>
+        <div class="hero-ornament"><span>✦ ✦ ✦</span></div>
+        <p class="hero-sub">Luxury Hair &amp; Beauty · Withington, Manchester</p>
+        <p class="hero-desc">A friendly, welcoming salon where style meets expertise. Specialising in colour, cuts, nails and beauty in the heart of Withington for over 18 years.</p>
+        <div class="hero-cta">
+            <a href="https://www.treatwell.co.uk/place/hair-lounge-manchester/" target="_blank" rel="noopener" class="btn-primary">✦ &nbsp;Book Now</a>
+            <a href="#services" class="btn-outline">Our Services</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="hero-stat-n">4.9★</span>
+                <span class="hero-stat-l">Star Rating</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-n">18</span>
+                <span class="hero-stat-l">Years Open</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-n">11</span>
+                <span class="hero-stat-l">5★ Reviews</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ STRIP ═══ -->
+<div class="strip">
+    <div class="strip-inner">
+        <div class="strip-item">
+            <div class="strip-icon">🅿️</div>
+            <div class="strip-text"><strong>Free Parking</strong><span>On-site available</span></div>
+        </div>
+        <div class="strip-item">
+            <div class="strip-icon">♿</div>
+            <div class="strip-text"><strong>Accessible</strong><span>Wheelchair friendly</span></div>
+        </div>
+        <div class="strip-item">
+            <div class="strip-icon">☕</div>
+            <div class="strip-text"><strong>Refreshments</strong><span>Complimentary drinks</span></div>
+        </div>
+        <div class="strip-item">
+            <div class="strip-icon">🚌</div>
+            <div class="strip-text"><strong>Well Connected</strong><span>Bus &amp; tram nearby</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services" id="services">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-tag">What We Offer</span>
+            <h2 class="sec-title">Our <em>Services</em></h2>
+            <p class="sec-sub">From signature colour to beauty essentials — everything you need, beautifully done.</p>
+            <div class="gold-rule"></div>
+        </div>
+        <div class="srv-grid">
+
+            <div class="srv-card fu">
+                <div class="srv-head">
+                    <div class="srv-icon">🎨</div>
+                    <div>
+                        <div class="srv-cat">Hair Colour</div>
+                        <div class="srv-cat-sub">Colour, highlights &amp; balayage</div>
+                    </div>
+                </div>
+                <div class="srv-list">
+                    <div class="srv-row"><span class="srv-name">Hair Colouring</span><span class="srv-price">from £30</span></div>
+                    <div class="srv-row"><span class="srv-name">Half Head Highlights</span><span class="srv-price">from £60</span></div>
+                    <div class="srv-row"><span class="srv-name">Full Head Highlights</span><span class="srv-price">from £80</span></div>
+                    <div class="srv-row"><span class="srv-name">Highlights &amp; Balayage</span><span class="srv-price">from £80</span></div>
+                    <div class="srv-row"><span class="srv-name">Patch Test</span><span class="srv-dur">5 mins</span><span class="srv-price">£1</span></div>
+                </div>
+            </div>
+
+            <div class="srv-card fu">
+                <div class="srv-head">
+                    <div class="srv-icon">✂️</div>
+                    <div>
+                        <div class="srv-cat">Cuts &amp; Styling</div>
+                        <div class="srv-cat-sub">Cuts, blowdries &amp; treatments</div>
+                    </div>
+                </div>
+                <div class="srv-list">
+                    <div class="srv-row"><span class="srv-name">Ladies' Wash &amp; Cut (Short)</span><span class="srv-dur">45 mins</span><span class="srv-price">£38</span></div>
+                    <div class="srv-row"><span class="srv-name">Ladies' Wash &amp; Cut (Medium)</span><span class="srv-price">from £45</span></div>
+                    <div class="srv-row"><span class="srv-name">Ladies' Wash &amp; Cut (Long)</span><span class="srv-price">from £52</span></div>
+                    <div class="srv-row"><span class="srv-name">Hair Conditioning Treatment</span><span class="srv-price">from £15</span></div>
+                    <div class="srv-row"><span class="srv-name">Blowdry &amp; Style</span><span class="srv-price">from £22</span></div>
+                </div>
+            </div>
+
+            <div class="srv-card fu">
+                <div class="srv-head">
+                    <div class="srv-icon">💅</div>
+                    <div>
+                        <div class="srv-cat">Nails</div>
+                        <div class="srv-cat-sub">Extensions, gel &amp; repairs</div>
+                    </div>
+                </div>
+                <div class="srv-list">
+                    <div class="srv-row"><span class="srv-name">Nail Extensions</span><span class="srv-price">from £60</span></div>
+                    <div class="srv-row"><span class="srv-name">Gel Overlay (Full Set)</span><span class="srv-price">from £38</span></div>
+                    <div class="srv-row"><span class="srv-name">Gel Polish (Hands)</span><span class="srv-price">from £25</span></div>
+                    <div class="srv-row"><span class="srv-name">Nail Repair (1 finger)</span><span class="srv-dur">15 mins</span><span class="srv-price">£10</span></div>
+                </div>
+            </div>
+
+            <div class="srv-card fu">
+                <div class="srv-head">
+                    <div class="srv-icon">✨</div>
+                    <div>
+                        <div class="srv-cat">Lashes &amp; Beauty</div>
+                        <div class="srv-cat-sub">Lashes, tanning &amp; waxing</div>
+                    </div>
+                </div>
+                <div class="srv-list">
+                    <div class="srv-row"><span class="srv-name">Lash Lift &amp; Tint</span><span class="srv-price">from £45</span></div>
+                    <div class="srv-row"><span class="srv-name">Spray Tan (Full Body)</span><span class="srv-dur">30 mins</span><span class="srv-price">£35</span></div>
+                    <div class="srv-row"><span class="srv-name">Eyebrow Wax</span><span class="srv-dur">10 mins</span><span class="srv-price">£12</span></div>
+                    <div class="srv-row"><span class="srv-name">Eyebrow Wax &amp; Tint</span><span class="srv-price">from £18</span></div>
+                </div>
+            </div>
+
+        </div>
+        <div style="text-align:center;margin-top:40px">
+            <a href="https://www.treatwell.co.uk/place/hair-lounge-manchester/" target="_blank" rel="noopener" class="btn-primary">View All Services &amp; Book →</a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ TEAM ═══ -->
+<section class="team" id="team">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-tag">The Experts</span>
+            <h2 class="sec-title">Meet the <em>Team</em></h2>
+            <p class="sec-sub">Our talented stylists and beauty specialists are here to help you look and feel your very best.</p>
+            <div class="gold-rule"></div>
+        </div>
+        <div class="team-grid">
+
+            <div class="team-card fu">
+                <div class="team-av"><div class="team-av-in">Jo</div></div>
+                <h3 class="team-name">Jo</h3>
+                <div class="team-role">Senior Stylist &amp; Beauty Specialist</div>
+                <p class="team-bio">Loved by clients for her warmth and meticulous attention to detail, Jo is one of our most highly rated team members. A true expert in colour and styling.</p>
+                <div class="team-tags">
+                    <span class="team-tag">Hair</span>
+                    <span class="team-tag">Colour</span>
+                    <span class="team-tag">Nails</span>
+                    <span class="team-tag">Beauty</span>
+                </div>
+            </div>
+
+            <div class="team-card fu">
+                <div class="team-av"><div class="team-av-in">Fi</div></div>
+                <h3 class="team-name">Fi</h3>
+                <div class="team-role">Stylist &amp; Beauty Therapist</div>
+                <p class="team-bio">Fi brings creativity and calm to every appointment. Whether it's a fresh cut, balayage or a beauty treatment, she ensures every client leaves feeling fabulous.</p>
+                <div class="team-tags">
+                    <span class="team-tag">Hair</span>
+                    <span class="team-tag">Balayage</span>
+                    <span class="team-tag">Lashes</span>
+                    <span class="team-tag">Beauty</span>
+                </div>
+            </div>
+
+            <div class="team-card fu">
+                <div class="team-av"><div class="team-av-in">La</div></div>
+                <h3 class="team-name">Lala</h3>
+                <div class="team-role">Stylist &amp; Nail Technician</div>
+                <p class="team-bio">Lala's passion for beauty and natural flair for nails makes her a client favourite. She loves helping clients discover their perfect look every single visit.</p>
+                <div class="team-tags">
+                    <span class="team-tag">Hair</span>
+                    <span class="team-tag">Nails</span>
+                    <span class="team-tag">Spray Tan</span>
+                    <span class="team-tag">Waxing</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section class="reviews" id="reviews">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-tag">What Clients Say</span>
+            <h2 class="sec-title">Client <em>Reviews</em></h2>
+            <div class="gold-rule"></div>
+        </div>
+        <div class="reviews-banner">
+            <div class="reviews-num">4.9</div>
+            <div>
+                <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+                <div class="reviews-label">Based on 11 verified reviews · via Treatwell</div>
+            </div>
+        </div>
+        <div class="rv-grid">
+
+            <div class="rv-card fu">
+                <div class="rv-quote">"</div>
+                <div class="rv-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+                <p class="rv-text">Cute locally run hairdressers, staff are lovely. Really happy with my highlights — exactly what I asked for and at a brilliant price.</p>
+                <div class="rv-footer">
+                    <div class="rv-av">C</div>
+                    <div><div class="rv-name">Chloe</div><div class="rv-meta">Half Head Highlights · Treatwell</div></div>
+                </div>
+            </div>
+
+            <div class="rv-card fu">
+                <div class="rv-quote">"</div>
+                <div class="rv-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+                <p class="rv-text">Very friendly salon. My hair treatment was great — my hair feels so much healthier and more vibrant. Will definitely be coming back!</p>
+                <div class="rv-footer">
+                    <div class="rv-av">M</div>
+                    <div><div class="rv-name">Maria</div><div class="rv-meta">Hair Conditioning · Treatwell</div></div>
+                </div>
+            </div>
+
+            <div class="rv-card fu">
+                <div class="rv-quote">"</div>
+                <div class="rv-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+                <p class="rv-text">Friendly staff, great experience and results. My lash lift looks absolutely amazing — so natural and lifted. The salon has the most welcoming atmosphere.</p>
+                <div class="rv-footer">
+                    <div class="rv-av">L</div>
+                    <div><div class="rv-name">Lottie</div><div class="rv-meta">Lash Lift · Treatwell</div></div>
+                </div>
+            </div>
+
+        </div>
+        <div style="text-align:center">
+            <a href="https://www.treatwell.co.uk/place/hair-lounge-manchester/" target="_blank" rel="noopener" class="tw-badge">⭐ &nbsp;Read all reviews on Treatwell</a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ HOURS + LOCATION ═══ -->
+<section class="info" id="hours">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-tag">Visit Us</span>
+            <h2 class="sec-title">Hours &amp; <em>Location</em></h2>
+            <p class="sec-sub">We'd love to see you. Pop in or book ahead at our Withington salon.</p>
+            <div class="gold-rule"></div>
+        </div>
+        <div class="info-grid" id="location">
+
+            <!-- Hours -->
+            <div class="info-card fu">
+                <h3 class="info-title">
+                    <span class="info-title-icon">🕐</span>
+                    Opening Hours
+                </h3>
+                <table class="hrs-table">
+                    <tr id="r-mon"><td>Monday</td><td class="closed">Closed</td></tr>
+                    <tr id="r-tue"><td>Tuesday</td><td>10:00 – 14:30</td></tr>
+                    <tr id="r-wed"><td>Wednesday</td><td>10:00 – 14:30</td></tr>
+                    <tr id="r-thu"><td>Thursday</td><td>10:00 – 19:00</td></tr>
+                    <tr id="r-fri"><td>Friday</td><td>10:00 – 19:00</td></tr>
+                    <tr id="r-sat"><td>Saturday</td><td>10:00 – 17:00</td></tr>
+                    <tr id="r-sun"><td>Sunday</td><td class="closed">Closed</td></tr>
+                </table>
+            </div>
+
+            <!-- Location -->
+            <div class="info-card fu">
+                <h3 class="info-title">
+                    <span class="info-title-icon">📍</span>
+                    Find Us
+                </h3>
+                <div class="map-wrap">
+                    <iframe
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=-2.2395%2C53.4075%2C-2.1995%2C53.4275&layer=mapnik&marker=53.4175%2C-2.2195"
+                        loading="lazy"
+                        title="Hair Lounge Manchester map">
+                    </iframe>
+                </div>
+                <div class="loc-item">
+                    <span>📍</span>
+                    <div><strong>Address</strong>441 Wilmslow Road, Withington<br>Manchester, M20 4AN</div>
+                </div>
+                <div class="loc-item">
+                    <span>🚌</span>
+                    <div><strong>Transport</strong>Wilmslow Road bus stops outside. Easy access from the city centre.</div>
+                </div>
+                <div class="amenities">
+                    <span class="am-tag">🅿️ Free Parking</span>
+                    <span class="am-tag">♿ Accessible</span>
+                    <span class="am-tag">💳 Cash Accepted</span>
+                    <span class="am-tag">☕ Free Refreshments</span>
+                    <span class="am-tag">🚌 Great Transport Links</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+    <div class="foot-inner">
+        <div class="foot-top">
+            <div class="foot-brand">
+                <span class="foot-logo-main">Hair Lounge</span>
+                <span class="foot-logo-sub">Manchester · Est. 2006</span>
+                <p class="foot-desc">A friendly, welcoming salon that has been open a wonderful 18 years. Specialising in hair colour, cuts, styling, nails and beauty treatments in the heart of Withington, Manchester.</p>
+            </div>
+            <div>
+                <div class="foot-col-h">Navigate</div>
+                <ul class="foot-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#team">Meet the Team</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#hours">Opening Hours</a></li>
+                    <li><a href="#location">Location</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="foot-col-h">Contact</div>
+                <p class="foot-contact">📍 441 Wilmslow Road<br>Manchester, M20 4AN</p>
+                <p class="foot-contact">🕐 Tue–Wed: 10am – 2:30pm<br>Thu–Fri: 10am – 7pm<br>Sat: 10am – 5pm</p>
+                <div style="margin-top:18px">
+                    <a href="https://www.treatwell.co.uk/place/hair-lounge-manchester/" target="_blank" rel="noopener" class="foot-tw">✦ Book on Treatwell</a>
+                </div>
+            </div>
+        </div>
+        <div class="foot-hr"></div>
+        <div class="foot-bottom">
+            <span class="foot-copy">© 2024 Hair Lounge Manchester. All rights reserved.</span>
+            <a href="https://www.treatwell.co.uk/place/hair-lounge-manchester/" target="_blank" rel="noopener" class="foot-tw">Book via Treatwell ✦</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Sticky nav shadow
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20));
+
+    // Mobile menu
+    const ham = document.getElementById('ham');
+    const mob = document.getElementById('mob');
+    ham.addEventListener('click', () => {
+        ham.classList.toggle('open');
+        mob.classList.toggle('open');
+    });
+    function closeMob() {
+        ham.classList.remove('open');
+        mob.classList.remove('open');
+    }
+
+    // Highlight today's row
+    const dayMap = ['sun','mon','tue','wed','thu','fri','sat'];
+    const todayRow = document.getElementById('r-' + dayMap[new Date().getDay()]);
+    if (todayRow) todayRow.classList.add('today-row');
+
+    // Scroll-triggered fade-up
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+
+    // Smooth scroll offset for sticky nav
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (!target) return;
+            e.preventDefault();
+            window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - 80, behavior: 'smooth' });
+            closeMob();
+        });
+    });
+</script>
+</body>
+</html>
